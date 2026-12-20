@@ -1,5 +1,6 @@
 package com.murilobueno.pagamentos.controller;
 
+import com.murilobueno.pagamentos.facade.PagamentoFacade;
 import com.murilobueno.pagamentos.model.Pagamento;
 import com.murilobueno.pagamentos.service.PagamentoService;
 import org.springframework.http.HttpStatus;
@@ -17,12 +18,12 @@ public class PagamentoController {
 
   @GetMapping("/pagamentos")
   public List<Pagamento> listarPagamentos() {
-    return pagamentoService.listarPagamentos();
+   return pagamentoService.listarPagamentos();
   }
   @PostMapping("/pagamentos")
   public ResponseEntity<Pagamento> cadastrarPagamento(@RequestBody Pagamento pagamento) {
 
-    Pagamento pagamentoCadastrado = pagamentoService.cadastrarPagamento(pagamento);
+    Pagamento pagamentoCadastrado = pagamentoFacade.realizarPagamento(pagamento);
     return ResponseEntity
         .status(HttpStatus.CREATED)
         .body(pagamentoCadastrado);
@@ -32,9 +33,12 @@ public class PagamentoController {
   }
 
   private final PagamentoService pagamentoService;
+  private final PagamentoFacade pagamentoFacade;
 
-  public PagamentoController(PagamentoService pagamentoService) {
+  public PagamentoController(PagamentoService pagamentoService, PagamentoFacade pagamentoFacade) {
+
     this.pagamentoService = pagamentoService;
+    this.pagamentoFacade = pagamentoFacade;
   }
 }
 
